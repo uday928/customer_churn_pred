@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); min-height: 100vh; padding: 20px; }
+        .container { max-width: 1000px; }
+        .header { background: white; border-radius: 20px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); text-align: center; }
+        .header img { width: 80px; height: 80px; margin-bottom: 15px; }
+        .header h2 { color: #11998e; font-weight: 700; margin-bottom: 10px; }
+        .header p { color: #6c757d; font-size: 14px; }
+        .form-container { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .form-container h4 { color: #11998e; font-weight: 600; margin-bottom: 30px; border-bottom: 3px solid #11998e; padding-bottom: 10px; }
+        .form-control, .form-control:focus { border-radius: 10px; border: 2px solid #e0e0e0; padding: 5px 10px; transition: all 0.3s; }
+        .form-control:focus { border-color: #11998e; box-shadow: 0 0 0 0.2rem rgba(17,153,142,0.25); }
+        label { font-weight: 500; color: #495057; margin-bottom: 8px; font-size: 14px; }
+        .btn-primary { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); border: none; border-radius: 10px; padding: 15px; font-weight: 600; font-size: 16px; transition: transform 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(17,153,142,0.4); }
+        .row { margin-bottom: 15px; }
+        select.form-control { cursor: pointer; background-color: white; color: #495057; }
+        select.form-control option { color: #495057; background-color: white; }
+        .footer { background: white; border-radius: 20px; padding: 20px; margin-top: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); text-align: center; color: #6c757d; font-size: 14px; }
+        .footer a { color: #11998e; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+    </style>
+    <title>Churn Prediction</title>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- <img src="{{ url_for('static', filename='img/churn.jpg') }}" alt=""> -->
+            <h2>Customer Churn Prediction</h2>
+            <p>Enter customer details below to predict churn probability</p>
+        </div>
+        <div class="form-container">
+            <h4>Customer Details</h4>
+            <form action="{{ url_for('index_page')}}" method="post">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="Tenure">Tenure</label>
+                        <input type="text" class="form-control" id="Tenure" name="Tenure" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Citytier">City Tier</label>
+                        <input type="text" class="form-control" id="Citytier" name="Citytier" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Warehousetohome">Warehouse To Home</label>
+                        <input type="text" class="form-control" id="Warehousetohome" name="Warehousetohome" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Gender">Gender</label>
+                        <select id="Gender" name="Gender" class="form-control" required>
+                            <option value="">Select</option>
+                            <option value="female">Female</option>
+                            <option value="male">Male</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="Hourspendonapp">Hours On App</label>
+                        <input type="text" class="form-control" id="Hourspendonapp" name="Hourspendonapp" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Numberofdeviceregistered">Devices Registered</label>
+                        <input type="text" class="form-control" id="Numberofdeviceregistered" name="Numberofdeviceregistered" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Satisfactionscore">Satisfaction Score</label>
+                        <input type="text" class="form-control" id="Satisfactionscore" name="Satisfactionscore" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Maritalstatus">Marital Status</label>
+                        <select id="Maritalstatus" name="Maritalstatus" class="form-control" required>
+                            <option value="">Select</option>
+                            <option value="divorced">Divorced</option>
+                            <option value="married">Married</option>
+                            <option value="single">Single</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="Numberofaddress">Number Of Address</label>
+                        <input type="text" class="form-control" id="Numberofaddress" name="Numberofaddress" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Complain">Complain</label>
+                        <input type="text" class="form-control" id="Complain" name="Complain" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Orderamounthikefromlastyear">Order Amount Hike</label>
+                        <input type="text" class="form-control" id="Orderamounthikefromlastyear" name="Orderamounthikefromlastyear" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="Couponused">Coupon Used</label>
+                        <input type="text" class="form-control" id="Couponused" name="Couponused" required>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="Ordercount">Order Count</label>
+                        <input type="text" class="form-control" id="Ordercount" name="Ordercount" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="Daysincelastorder">Days Since Last Order</label>
+                        <input type="text" class="form-control" id="Daysincelastorder" name="Daysincelastorder" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="Cashbackamount">Cashback Amount</label>
+                        <input type="text" class="form-control" id="Cashbackamount" name="Cashbackamount" required>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-lg btn-block" type="submit">Predict Churn</button>
+            </form>
+        </div>
+        <div class="footer">
+            <p>&copy; 2026 Uday Gandhi | <a href="mailto:udaygandhi2811@gmail.com">udaygandhi2811@gmail.com</a></p>
+        </div>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js"></script>
+</body>
+</html>
