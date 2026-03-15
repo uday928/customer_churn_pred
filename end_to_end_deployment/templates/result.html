@@ -8,7 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
         .result-card { background: white; border-radius: 20px; padding: 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); text-align: center; max-width: 600px; animation: slideUp 0.5s ease; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
         h1 { color: #11998e; font-weight: 700; margin-bottom: 20px; font-size: 32px; }
@@ -21,7 +21,7 @@
         .probability-value { color: #11998e; font-size: 32px; font-weight: 600; }
         .btn-back { background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); color: white; border: none; border-radius: 10px; padding: 12px 40px; font-weight: 600; margin-top: 30px; transition: transform 0.3s; }
         .btn-back:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(17,153,142,0.4); color: white; text-decoration: none; }
-        .footer { margin-top: 30px; color: white; text-align: center; font-size: 14px; }
+        .footer { position: fixed; bottom: 20px; width: 100%; color: white; text-align: center; font-size: 14px; }
         .footer a { color: white; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.5); }
         .footer a:hover { border-bottom: 1px solid white; }
     </style>
@@ -30,12 +30,12 @@
     <div class="result-card">
         <h1>Prediction Result</h1>
         <p class="prediction-label">Customer is likely to:</p>
-        <div class="prediction-value {% if data['prediction'] == 'Churn' %}churn{% else %}not-churn{% endif %}">
-            {{ data['prediction'] }}
+        <div class="prediction-value {% if data.prediction == 'Exited' %}churn{% else %}not-churn{% endif %}">
+            {{ data.prediction }}
         </div>
         <div class="probability">
-            <div class="probability-label">Churn Probability</div>
-            <div class="probability-value">{{ (data['predict_probabality'] * 100) | round(2) }}%</div>
+            <div class="probability-label">Likely to leave Probability</div>
+            <div class="probability-value">{{ (data.predict_probabality * 100) | round(2) }}%</div>
         </div>
         <a href="/" class="btn btn-back">Make Another Prediction</a>
     </div>

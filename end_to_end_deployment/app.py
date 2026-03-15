@@ -2,11 +2,13 @@ from flask import Flask, render_template, request
 import numpy as np
 import pickle
 import json
+import os
 
 app = Flask(__name__)
 
 def churn_prediction(tenure, citytier, warehousetohome, gender, hourspendonapp, numberofdeviceregistered, satisfactionscore, maritalstatus, numberofaddress, complain, orderamounthikefromlastyear, couponused, ordercount, daysincelastorder, cashbackamount):
-    with open('models/churn_prediction_model.pkl', 'rb') as f:
+    model_path = os.path.join(os.path.dirname(__file__), 'models', 'churn_prediction_model.pkl')
+    with open(model_path, 'rb') as f:
         model = pickle.load(f)
 
     # Encode categorical variables (same encoding used during training)
@@ -60,7 +62,7 @@ def index_page():
         # Get prediction
         output_probab = churn_prediction(*form_data)
 
-        pred = "Churn" if output_probab > 0.4 else "Not Churn"
+        pred = "Exited" if output_probab > 0.4 else "Active"
 
         data = {
             'prediction': pred,
